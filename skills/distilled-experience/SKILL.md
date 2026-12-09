@@ -1,6 +1,6 @@
 ---
 name: distilled-experience
-description: Use only when something is actually failing and its cause is not evident (an environment, infrastructure, dependency, permission or configuration error, or a fix that did not work), after such a failure is fixed and verified, after the user confirmed a consequential technical choice with a known reason, or when explicitly asked to recall, save, correct or review experience. Not for questions, how-to requests, research, comparisons or purchase advice, status or version checks that find nothing wrong, routine edits, or errors from your own just-made edit.
+description: Use alongside any debugging skill or workflow. Search past fixes before debugging a failure whose cause is not evident (environment, infrastructure, dependency, permission or configuration error, or a fix that did not work); save the verified fix afterwards, or a confirmed consequential technical choice with its reason; recall, save, correct or review experience on request. Skip when nothing is failing (questions, research, comparisons, purchase advice, checks that find no problem), for routine edits and for errors from your own just-made edit.
 ---
 
 # Distilled Experience
