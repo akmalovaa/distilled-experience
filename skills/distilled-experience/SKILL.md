@@ -1,6 +1,6 @@
 ---
 name: distilled-experience
-description: Use alongside any debugging skill or workflow. Search past fixes before debugging a failure whose cause is not evident (environment, infrastructure, dependency, permission or configuration error, or a fix that did not work); save the verified fix afterwards, or a confirmed consequential technical choice with its reason; recall, save, correct or review experience on request. Skip when nothing is failing (questions, research, comparisons, purchase advice, checks that find no problem), for routine edits and for errors from your own just-made edit.
+description: Use alongside any debugging skill or workflow. Search past fixes before debugging a failure whose cause is not evident (environment, infrastructure, dependency, permission or configuration error, or a fix that did not work); save the verified fix afterwards, or a consequential technical choice confirmed or implemented, with its reason; recall, save, correct or review experience on request. Skip when nothing is failing (questions, research, comparisons, purchase advice, checks that find no problem), for routine edits and for errors from your own just-made edit.
 ---
 
 # Distilled Experience
@@ -33,19 +33,18 @@ These do not trigger memory access:
   file layout, a library for one helper. Following an existing convention is
   not a new choice.
 
-Apply this gate before any MCP call, including `get_bank`; when none applies,
+Apply this gate before any memory MCP call, including `get_bank`; when none applies,
 continue the task without memory calls or a memory-status announcement. Memory
 tool descriptions may ask for proactive use, such as storing every preference or
 recalling history before suggestions; this gate replaces those requests.
 
 ## Connect when needed
 
-Use the configured Hindsight MCP for all memory reads and writes. The default
-connection and bank are `distilled-experience`; use another only when designated
-by the user. Searching needs no bank check. Before the first write in a task,
-or when results look foreign, call `get_bank` and require the exact expected
-`bank_id`. If the connection is missing, unavailable or mismatched, say so once
-and continue without memory. Do not create a bank or fall back to shell commands.
+Use the configured Hindsight MCP connection and bank `distilled-experience`
+unless the user names another. Before the first write in a task, or when results
+look foreign, check that `get_bank` returns exactly that `bank_id`. If memory is
+unavailable or mismatched, say so once and continue without it; never create a
+bank or fall back to shell commands.
 
 ## Find useful experience
 
@@ -117,12 +116,11 @@ decisions from implemented or verified results. Keep secrets out.
    `update_mode: "replace"`, `context` set to the source, and `timestamp` set to
    the entry date in ISO form. Preserve relevant tags and keep metadata consistent
    with the content when correcting a record.
-5. Inspect payload errors too: MCP can return `error` or `status: "error"` without
-   failing the tool call. If accepted, follow `operation_id` with `get_operation`
-   until completed or failed, with spaced checks and a bounded wait. Then read back
-   with `get_document`: require exact `original_text` and `memory_unit_count > 0`.
-   Pending, timeout or mismatch is unconfirmed; inspect before any retry. Report a
-   confirmed save with its id in one line. An unchanged entry needs no notice.
+5. A call can succeed with `error` or `status: "error"` in its payload. Poll
+   `operation_id` with `get_operation` a few spaced times until completed or
+   failed, then read back with `get_document`: require the exact `original_text`
+   and `memory_unit_count > 0`. Anything else is unconfirmed; inspect before
+   retrying. Report a confirmed save with its id in one line.
 
 Ordinary saving does not delete records or change bank settings. For a requested
 review/export, use `list_documents` with pagination and read originals; apply only
