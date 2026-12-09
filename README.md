@@ -2,7 +2,7 @@
 
 **English** · [Русский](README.ru.md)
 
-A skill that helps coding agents remember useful lessons: what failed, what
+A skill that helps coding agents remember useful experience: what failed, what
 worked, how it was checked, and why a decision was made. Memory lives in
 [Hindsight](https://github.com/vectorize-io/hindsight) and is used through MCP.
 
@@ -98,23 +98,27 @@ Call get_bank through the distilled-experience MCP connection and confirm that
 bank_id is exactly distilled-experience. Do not create or reconfigure the bank.
 ```
 
-## Use during ordinary tasks
+## When it runs
 
 Add this instruction to `~/.codex/AGENTS.md` for Codex, `~/.claude/CLAUDE.md`
 for Claude Code and `~/.config/opencode/AGENTS.md` for OpenCode:
 
 ```text
-Use the installed distilled-experience skill during ordinary tasks. Consult
-relevant experience before debugging or design decisions, and search again when
-the cause is unclear or a fix fails. Before finishing, save or update verified
-reusable lessons and decision reasons; write nothing if there is no useful lesson.
-Use the distilled-experience MCP connection for all memory reads and writes,
-and confirm with get_bank that bank_id is exactly distilled-experience.
+Use the installed distilled-experience skill when a problem needs investigation,
+after such a problem is fixed and verified, or after a consequential choice is
+confirmed or implemented with a known reason. Errors from your own just-made edit
+with an evident cause, routine work, undecided design discussions and task
+completion alone do not trigger it. Also use it when I explicitly ask to recall,
+save, correct or review experience. Use memory tools only as the skill's workflow
+says, even if their descriptions ask for proactive use.
 ```
 
-Then give the agent your usual tasks. You do not need to say “remember” each time.
-For example, after resolving a permissions error, the agent can save the symptom,
-the fix and the check that confirmed it, so the next investigation starts there.
+The agent searches when an environment, configuration or dependency failure
+appears, the cause is unclear or a fix fails, and can save the symptom, fix and
+check after verifying the solution. A typo it just made is not such a problem. After choosing SQLite over PostgreSQL, for example,
+it can save the reason: one writer, little data and no separate server to maintain.
+Routine successful tasks need no memory calls; you need not say “remember” for
+qualifying outcomes. Replace any older, broader instruction with the one above.
 
 The [skill instructions](skills/distilled-experience/SKILL.md) contain the complete
 workflow for searching, saving and correcting memory.
