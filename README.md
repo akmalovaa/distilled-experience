@@ -115,8 +115,8 @@ says, even if their descriptions ask for proactive use.
 
 The agent searches when an environment, configuration or dependency failure
 appears, the cause is unclear or a fix fails, and can save the symptom, fix and
-check after verifying the solution. A typo it just made is not such a problem. After choosing SQLite over PostgreSQL, for example,
-it can save the reason: one writer, little data and no separate server to maintain.
+check after verifying the solution. A typo it just made is not such a problem.
+After choosing SQLite over PostgreSQL, for example, it can save the reason: one writer, little data and no separate server to maintain.
 Routine successful tasks need no memory calls; you need not say “remember” for
 qualifying outcomes. Replace any older, broader instruction with the one above.
 

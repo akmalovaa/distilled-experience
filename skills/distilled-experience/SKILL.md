@@ -52,7 +52,8 @@ Search once before investigating an active problem. Search again only when new
 evidence changes the query, such as a different error or a newly identified
 constraint. A failed attempt with the same symptom and no new context does not
 justify repeating the search. Reuse relevant results already read in this task.
-Use the bank's language and preserve distinctive error text. Start `recall` with:
+Use the bank's language, that of its existing entries (the user's language for an
+empty bank), and preserve distinctive error text. Start `recall` with:
 
 ```json
 {"query":"problem and its context, or experience explicitly requested","include_source_facts":true,"include_chunks":false,"max_tokens":1000,"max_source_facts_tokens":1000}
@@ -60,7 +61,7 @@ Use the bank's language and preserve distinctive error text. Start `recall` with
 
 Without reranking, the result order does not follow relevance: look through all
 results, not only the first ones. If none matches the problem, continue without
-further memory calls.
+further searches; the save gate below still applies once the problem is solved.
 
 Read an original with `get_document` only for an entry that would change your
 next step, usually one or two: use a result's `document_id`, or
@@ -83,7 +84,7 @@ An unresolved problem or untested hypothesis stays in task context. Routine
 success, task recaps and repeated advice need no write. If no qualifying outcome
 exists, skip both the pre-save search and the write. Correct a recalled entry
 when current evidence disproves it; for explicit memory requests, follow the
-user's scope. Include conditions, evidence and a source. Separate approved
+user's scope. Include conditions, evidence and a source. Separate accepted
 decisions from implemented or verified results. Keep secrets out.
 
 1. After the save gate passes, check for duplicates: reuse a current relevant
@@ -101,13 +102,16 @@ decisions from implemented or verified results. Keep secrets out.
    Status: verified
    Experience: A container's UID must be able to write its bind mount; check ownership when startup fails with permission denied.
    Evidence: After matching the folder owner to the service UID, startup and a write succeeded.
-   Source: The task, issue, file or check that established this.
+   Source: docker logs of the app container; compose.yaml volumes
    ```
 
    Write it in the bank's language, keeping error text verbatim. Use the
-   observation/decision date. For a decision, use `Status: accepted` when it has
-   been chosen but not yet implemented and checked; state its reason.
-   Add hypotheses or limits only when needed. Use `verified` only with actual checks.
+   observation/decision date. `Status` is one of `accepted`, `implemented` or
+   `verified`; put caveats in `Limits`, not in `Status`. For a decision, use
+   `accepted` when it has been chosen but not yet implemented and checked; state
+   its reason. Once an accepted choice is implemented or verified, update the
+   `Status` of the same entry. Add hypotheses or limits only when needed. Use
+   `verified` only with actual checks.
 3. For a correction, preserve the id, format and still-valid context. Entries must
    start with `Distilled Experience` on its own line and have a matching `Id`.
    Replace only the same entry; leave foreign, malformed or ambiguous documents
@@ -115,7 +119,11 @@ decisions from implemented or verified results. Keep secrets out.
 4. Call `retain` with the complete `content`, `document_id`, explicit
    `update_mode: "replace"`, `context` set to the source, and `timestamp` set to
    the entry date in ISO form. Preserve relevant tags and keep metadata consistent
-   with the content when correcting a record.
+   with the content when correcting a record:
+
+   ```json
+   {"content":"Distilled Experience\nId: gotcha.bind-mount-owner\n…","document_id":"gotcha.bind-mount-owner","update_mode":"replace","context":"docker logs of the app container; compose.yaml volumes","timestamp":"2026-11-13T00:00:00Z"}
+   ```
 5. A call can succeed with `error` or `status: "error"` in its payload. Poll
    `operation_id` with `get_operation` a few spaced times until completed or
    failed, then read back with `get_document`: require the exact `original_text`
