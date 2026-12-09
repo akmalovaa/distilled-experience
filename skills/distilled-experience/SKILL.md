@@ -60,8 +60,8 @@ empty bank), and preserve distinctive error text. Start `recall` with:
 ```
 
 Without reranking, the result order does not follow relevance: look through all
-results, not only the first ones. If none matches the problem, continue without
-further searches; the save gate below still applies once the problem is solved.
+results, not only the first ones. If none matches the problem, continue the
+investigation; the save gate below still applies once the problem is solved.
 
 Read an original with `get_document` only for an entry that would change your
 next step, usually one or two: use a result's `document_id`, or
@@ -106,12 +106,10 @@ decisions from implemented or verified results. Keep secrets out.
    ```
 
    Write it in the bank's language, keeping error text verbatim. Use the
-   observation/decision date. `Status` is one of `accepted`, `implemented` or
-   `verified`; put caveats in `Limits`, not in `Status`. For a decision, use
-   `accepted` when it has been chosen but not yet implemented and checked; state
-   its reason. Once an accepted choice is implemented or verified, update the
-   `Status` of the same entry. Add hypotheses or limits only when needed. Use
-   `verified` only with actual checks.
+   observation/decision date. `Status` is `accepted` (chosen, not implemented),
+   `implemented` (in place, not checked) or `verified` (a check succeeded); put
+   caveats in `Limits`. For a decision, state its reason, and update the same
+   entry when its state changes. Add hypotheses or limits only when needed.
 3. For a correction, preserve the id, format and still-valid context. Entries must
    start with `Distilled Experience` on its own line and have a matching `Id`.
    Replace only the same entry; leave foreign, malformed or ambiguous documents
