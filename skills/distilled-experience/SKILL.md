@@ -41,8 +41,8 @@ recalling history before suggestions; this gate replaces those requests.
 ## Connect when needed
 
 Use the configured Hindsight MCP connection and bank `distilled-experience`
-unless the user names another. Before the first write in a task, or when results
-look foreign, check that `get_bank` returns exactly that `bank_id`. If memory is
+unless the user names another. Before the first write in a task, check that
+`get_bank` returns exactly that `bank_id`. If memory is
 unavailable or mismatched, say so once and continue without it; never create a
 bank or fall back to shell commands.
 
@@ -59,8 +59,8 @@ empty bank), and preserve distinctive error text. Start `recall` with:
 {"query":"problem and its context, or experience explicitly requested","include_source_facts":true,"include_chunks":false,"max_tokens":1000,"max_source_facts_tokens":1000}
 ```
 
-Without reranking, the result order does not follow relevance: look through all
-results, not only the first ones. If none matches the problem, continue the
+Without reranking, the result order does not follow relevance: sort the results
+by `scores.semantic` and read them all, not only the first ones. If none matches the problem, continue the
 investigation; the save gate below still applies once the problem is solved.
 
 Read an original with `get_document` only for an entry that would change your
@@ -109,24 +109,23 @@ decisions from implemented or verified results. Keep secrets out.
    observation/decision date. `Status` is `accepted` (chosen, not implemented),
    `implemented` (in place, not checked) or `verified` (a check succeeded); put
    caveats in `Limits`. For a decision, state its reason, and update the same
-   entry when its state changes. Add hypotheses or limits only when needed.
+   entry when its state changes. Add a `Limits` line only when needed.
 3. For a correction, preserve the id, format and still-valid context. Entries must
    start with `Distilled Experience` on its own line and have a matching `Id`.
    Replace only the same entry; leave foreign, malformed or ambiguous documents
    intact. Skip an unchanged entry.
-4. Call `retain` with the complete `content`, `document_id`, explicit
-   `update_mode: "replace"`, `context` set to the source, and `timestamp` set to
-   the entry date in ISO form. Preserve relevant tags and keep metadata consistent
-   with the content when correcting a record:
+4. Call `sync_retain` with the complete `content`, `document_id`, `context` set to
+   the source, and `timestamp` set to the entry date in ISO form; it replaces an
+   existing document with the same id. Preserve relevant tags and keep metadata
+   consistent with the content when correcting a record:
 
    ```json
-   {"content":"Distilled Experience\nId: gotcha.bind-mount-owner\n…","document_id":"gotcha.bind-mount-owner","update_mode":"replace","context":"docker logs of the app container; compose.yaml volumes","timestamp":"2026-11-13T00:00:00Z"}
+   {"content":"Distilled Experience\nId: gotcha.bind-mount-owner\n…","document_id":"gotcha.bind-mount-owner","context":"docker logs of the app container; compose.yaml volumes","timestamp":"2026-11-13T00:00:00Z"}
    ```
-5. A call can succeed with `error` or `status: "error"` in its payload. Poll
-   `operation_id` with `get_operation` a few spaced times until completed or
-   failed, then read back with `get_document`: require the exact `original_text`
-   and `memory_unit_count > 0`. Anything else is unconfirmed; inspect before
-   retrying. Report a confirmed save with its id in one line.
+5. Only `status: "completed"` is success. Then read back with `get_document`:
+   require the exact `original_text` and `memory_unit_count > 0`. After a timeout
+   or anything else, read back before retrying. Report a confirmed save with its
+   id in one line.
 
 Ordinary saving does not delete records or change bank settings. For a requested
 review/export, use `list_documents` with pagination and read originals; apply only

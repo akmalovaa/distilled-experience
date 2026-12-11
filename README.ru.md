@@ -23,7 +23,7 @@ npx skills add akmalovaa/distilled-experience --skill distilled-experience --age
 ## Локальный сервер Hindsight
 
 Если сервер Hindsight у вас уже есть, пропустите этот раздел. Папка
-[`server/`](server/) запускает Hindsight 1.2.1 в Docker: API, UI и встроенный
+[`server/`](server/) запускает Hindsight 1.3.1 в Docker: API, UI и встроенный
 PostgreSQL, порты открыты только на loopback. Первый запуск скачивает образ и
 модели эмбеддингов.
 

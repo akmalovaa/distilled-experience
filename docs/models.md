@@ -30,7 +30,7 @@ Gemma used `temperature=1.0`, thinking enabled and `num_ctx=65536`.
 MiniMax and Gemini used temperatures of `0.1` for extraction, `0` for merging
 and `0.9` for answering, with `reasoning_effort=high`.
 The models received prompts from Hindsight 1.1.0 directly; this was not an
-end-to-end benchmark, and `server/` runs Hindsight 1.2.1.
+end-to-end benchmark, and `server/` runs Hindsight 1.3.1.
 Timing is approximate because the runs were on different days. Search was not tested.
 
 ### Gemma through Ollama

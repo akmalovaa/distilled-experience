@@ -22,7 +22,7 @@ to the current project.
 ## Run Hindsight locally
 
 Skip this if you already have a Hindsight server. The [`server/`](server/) folder
-runs Hindsight 1.2.1 in Docker with its API, UI and embedded PostgreSQL; ports bind
+runs Hindsight 1.3.1 in Docker with its API, UI and embedded PostgreSQL; ports bind
 to loopback only. The first start downloads the image and embedding models.
 
 ```bash
