@@ -48,20 +48,20 @@ bank or fall back to shell commands.
 
 ## Find useful experience
 
-Search once before investigating an active problem. Search again only when new
-evidence changes the query, such as a different error or a newly identified
-constraint. A failed attempt with the same symptom and no new context does not
-justify repeating the search. Reuse relevant results already read in this task.
-Use the bank's language, that of its existing entries (the user's language for an
-empty bank), and preserve distinctive error text. Start `recall` with:
+Search once before investigating an active problem. Reuse results within the
+task. Search again only if new evidence changes the query. Use the language
+of existing entries (the user's language for an empty bank) and preserve
+distinctive error text. Start `recall` with:
 
 ```json
 {"query":"problem and its context, or experience explicitly requested","include_source_facts":true,"include_chunks":false,"max_tokens":1000,"max_source_facts_tokens":1000}
 ```
 
-Without reranking, the result order does not follow relevance: sort the results
-by `scores.semantic` and read them all, not only the first ones. If none matches the problem, continue the
-investigation; the save gate below still applies once the problem is solved.
+If you can filter MCP output before it enters context, keep each distinct
+result from `structuredContent` and `content` once. Preserve text, IDs, semantic
+scores and links from source facts to documents. Omit traces and duplicates.
+Without reranking, sort by `scores.semantic` descending. Read every result.
+If none applies, continue investigating. Consider saving the fix once verified.
 
 Read an original with `get_document` only for an entry that would change your
 next step, usually one or two: use a result's `document_id`, or
@@ -74,18 +74,20 @@ gets noticed and corrected.
 
 ## Save only what changes a future action
 
-Save only when the verified solution or completed choice would change a future
-action. For a solution, capture the symptom, non-obvious cause or fix, and the
-check that confirmed it. For a choice, capture the selected option, relevant
-alternative and decisive reason or constraint; leave it in task context until
-the reason is known. A proposal or comparison is not a completed choice.
+Save only what would change a future action. For a verified fix, capture the
+symptom, non-obvious cause or fix, and the check that confirmed it. Record a
+decision only once the choice and its reason or constraint are known. Include
+an alternative only if it was explicitly considered.
 
-An unresolved problem or untested hypothesis stays in task context. Routine
-success, task recaps and repeated advice need no write. If no qualifying outcome
-exists, skip both the pre-save search and the write. Correct a recalled entry
-when current evidence disproves it; for explicit memory requests, follow the
-user's scope. Include conditions, evidence and a source. Separate accepted
-decisions from implemented or verified results. Keep secrets out.
+If project docs already explain a decision, skip automatic saving unless it
+helps diagnose a future problem or guides another project. Honor explicit
+requests to save it.
+
+Keep proposals, unresolved problems and untested hypotheses in task context.
+Routine success, recaps and repeated advice need no write. If nothing qualifies,
+skip both the pre-save search and the write. Correct a recalled entry when
+current evidence disproves it. Include conditions, evidence and a source.
+Separate accepted decisions from implemented or verified results. Keep secrets out.
 
 1. After the save gate passes, check for duplicates: reuse a current relevant
    search or call `recall`. If an entry already covers the same experience, update

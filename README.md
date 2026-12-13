@@ -116,9 +116,13 @@ says, even if their descriptions ask for proactive use.
 The agent searches when an environment, configuration or dependency failure
 appears, the cause is unclear or a fix fails, and can save the symptom, fix and
 check after verifying the solution. A typo it just made is not such a problem.
-After choosing SQLite over PostgreSQL, for example, it can save the reason: one writer, little data and no separate server to maintain.
-Routine successful tasks need no memory calls; you need not say “remember” for
-qualifying outcomes. Replace any older, broader instruction with the one above.
+Routine successful tasks need no memory calls. Replace any older, broader
+instruction with the one above.
+
+The agent can remember why you chose SQLite (one writer and no separate server
+to maintain). It names alternatives only if you considered them. If project docs
+already explain the choice, the agent saves the decision only for future
+troubleshooting, reuse in another project or at your request.
 
 The [skill instructions](skills/distilled-experience/SKILL.md) contain the complete
 workflow for searching, saving and correcting memory.
